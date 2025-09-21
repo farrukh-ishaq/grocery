@@ -27,8 +27,13 @@ const RefinementList = ({ sortBy }: RefinementListProps) => {
   return (
     <div className="flex flex-col gap-4 py-4 mb-8 small:flex-col small:px-0 small:min-w-[250px] small:ml-[1.675rem]">
       <SortProducts sortBy={sortBy} setQueryParams={updateQuery} />
+      <label htmlFor="search-products" className="sr-only">
+        Search products
+      </label>
       <Input
         type="search"
+        id="search-products"
+        name="q"
         placeholder="Search products..."
         value={search}
         onChange={(e) => {
@@ -37,6 +42,8 @@ const RefinementList = ({ sortBy }: RefinementListProps) => {
         }}
         className="h-10 w-full"
       />
+
+
     </div>
   )
 }
